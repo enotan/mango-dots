@@ -1,0 +1,4 @@
+Net/ThemeName "FlatColor"
+Net/IconThemeName "Adwaita"
+Gtk/CursorThemeName "Adwaita"
+Gtk/FontName "Sans 11"

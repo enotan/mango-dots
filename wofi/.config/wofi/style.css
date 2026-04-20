@@ -1,0 +1,53 @@
+@import url("../../.cache/wal/colors-waybar.css");
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 15px;
+}
+
+window {
+    margin: 0;
+    border: 2px solid @color5;
+    background-color: @background;
+    color: @foreground;
+}
+
+#outer-box {
+    margin: 12px;
+    padding: 6px;
+    border: none;
+    background-color: transparent;
+}
+
+#input {
+    margin: 0 0 10px 0;
+    padding: 10px 12px;
+    border: 1px solid @color8;
+    background-color: @color0;
+    color: @foreground;
+}
+
+#scroll {
+    margin: 0;
+    border: none;
+}
+
+#entry {
+    padding: 10px 12px;
+    border: none;
+    background-color: transparent;
+    color: @foreground;
+}
+
+#entry:selected {
+    background-color: @color5;
+    color: @background;
+}
+
+#text:selected {
+    color: @background;
+}
+
+#img {
+    margin-right: 10px;
+}

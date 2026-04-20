@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+
+set -eu
+
+if command -v gtklock >/dev/null 2>&1; then
+    WALLPAPER=""
+    if [ -f "$HOME/.cache/wal/colors.sh" ]; then
+        set +u
+        # shellcheck disable=SC1090
+        . "$HOME/.cache/wal/colors.sh"
+        set -u
+        WALLPAPER="${wallpaper:-}"
+    fi
+
+    if [ -z "$WALLPAPER" ] && [ -f "$HOME/.cache/current_wallpaper" ]; then
+        WALLPAPER="$(cat "$HOME/.cache/current_wallpaper")"
+    fi
+
+    GTKLOCK_STYLE="$HOME/.config/gtklock/style.css"
+    GTKLOCK_MODULES="/usr/lib/gtklock/userinfo-module.so,/usr/lib/gtklock/powerbar-module.so"
+
+    if [ -n "$WALLPAPER" ] && [ -f "$WALLPAPER" ]; then
+        exec gtklock \
+            --daemonize \
+            --style "$GTKLOCK_STYLE" \
+            --modules "$GTKLOCK_MODULES" \
+            --background "$WALLPAPER" \
+            --time-format "%H:%M" \
+            --date-format "%A, %d %B"
+    fi
+
+    exec gtklock \
+        --daemonize \
+        --style "$GTKLOCK_STYLE" \
+        --modules "$GTKLOCK_MODULES" \
+        --time-format "%H:%M" \
+        --date-format "%A, %d %B"
+fi
+
+if command -v swaylock >/dev/null 2>&1; then
+    if [ -f "$HOME/.cache/wal/colors.sh" ]; then
+        set +u
+        # shellcheck disable=SC1090
+        . "$HOME/.cache/wal/colors.sh"
+        set -u
+    fi
+
+    WALLPAPER="${wallpaper:-}"
+    if [ -z "$WALLPAPER" ] && [ -f "$HOME/.cache/current_wallpaper" ]; then
+        WALLPAPER="$(cat "$HOME/.cache/current_wallpaper")"
+    fi
+
+    BG="${background#\#}"
+    FG="${foreground#\#}"
+    ACCENT="${color5#\#}"
+    ACCENT_SOFT="${color6#\#}"
+    MUTED="${color8#\#}"
+    ERR="e06c75"
+    WARN="e5c07b"
+
+    if [ -n "$WALLPAPER" ] && [ -f "$WALLPAPER" ]; then
+        exec swaylock -f \
+            --image "$WALLPAPER" \
+            --scaling fill \
+            --font "Inconsolata" \
+            --indicator-radius 110 \
+            --indicator-thickness 8 \
+            --show-failed-attempts \
+            --show-keyboard-layout \
+            --separator-color 00000000 \
+            --inside-color "${BG}cc" \
+            --inside-clear-color "${MUTED}cc" \
+            --inside-ver-color "${ACCENT}cc" \
+            --inside-wrong-color "${ERR}cc" \
+            --ring-color "${MUTED}dd" \
+            --ring-clear-color "${ACCENT_SOFT}dd" \
+            --ring-ver-color "${ACCENT}ee" \
+            --ring-wrong-color "${ERR}ee" \
+            --line-color 00000000 \
+            --line-clear-color 00000000 \
+            --line-ver-color 00000000 \
+            --line-wrong-color 00000000 \
+            --key-hl-color "${ACCENT_SOFT}ee" \
+            --bs-hl-color "${WARN}ee" \
+            --text-color "${FG}ff" \
+            --text-clear-color "${FG}ff" \
+            --text-ver-color "${FG}ff" \
+            --text-wrong-color "${FG}ff" \
+            --layout-bg-color "${BG}e6" \
+            --layout-border-color "${ACCENT_SOFT}ee" \
+            --layout-text-color "${FG}ff"
+    fi
+
+    exec swaylock -f \
+        --color "${BG}ff" \
+        --font "Inconsolata" \
+        --indicator-radius 110 \
+        --indicator-thickness 8 \
+        --show-failed-attempts \
+        --show-keyboard-layout \
+        --separator-color 00000000 \
+        --inside-color "${BG}cc" \
+        --inside-clear-color "${MUTED}cc" \
+        --inside-ver-color "${ACCENT}cc" \
+        --inside-wrong-color "${ERR}cc" \
+        --ring-color "${MUTED}dd" \
+        --ring-clear-color "${ACCENT_SOFT}dd" \
+        --ring-ver-color "${ACCENT}ee" \
+        --ring-wrong-color "${ERR}ee" \
+        --line-color 00000000 \
+        --line-clear-color 00000000 \
+        --line-ver-color 00000000 \
+        --line-wrong-color 00000000 \
+        --key-hl-color "${ACCENT_SOFT}ee" \
+        --bs-hl-color "${WARN}ee" \
+        --text-color "${FG}ff" \
+        --text-clear-color "${FG}ff" \
+        --text-ver-color "${FG}ff" \
+        --text-wrong-color "${FG}ff" \
+        --layout-bg-color "${BG}e6" \
+        --layout-border-color "${ACCENT_SOFT}ee" \
+        --layout-text-color "${FG}ff"
+fi
+
+if command -v hyprlock >/dev/null 2>&1; then
+    exec hyprlock
+fi
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send "Lock Screen" "No lockscreen is installed. Install swaylock or gtklock."
+fi
+
+exit 1

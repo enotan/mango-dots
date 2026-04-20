@@ -1,0 +1,11 @@
+# Local editor/project state
+**/.neoconf.json
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Runtime and cache artifacts
+*.log
+.DS_Store

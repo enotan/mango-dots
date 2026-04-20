@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+mode="${1:-}"
+shift || true
+
+if [[ -z "${mode}" || "$#" -eq 0 ]]; then
+  exit 1
+fi
+
+notify() {
+  if command -v notify-send >/dev/null 2>&1; then
+    notify-send "Thunar Extract" "$1" >/dev/null 2>&1 || true
+  fi
+}
+
+die() {
+  notify "$1"
+  exit 1
+}
+
+archive_root_name() {
+  local path="$1"
+  local base
+  base="$(basename "$path")"
+
+  base="${base%.tar.gz}"
+  base="${base%.tar.bz2}"
+  base="${base%.tar.xz}"
+  base="${base%.tar.zst}"
+  base="${base%.tar.lz4}"
+  base="${base%.tgz}"
+  base="${base%.tbz2}"
+  base="${base%.txz}"
+  base="${base%.zip}"
+  base="${base%.7z}"
+  base="${base%.rar}"
+  base="${base%.tar}"
+  base="${base%.gz}"
+  base="${base%.bz2}"
+  base="${base%.xz}"
+  base="${base%.zst}"
+
+  base="$(printf '%s' "$base" | sed -E 's/([._-]part)[0-9]+$//I; s/\.part[0-9]+$//I; s/\.r[0-9]{2}$//I; s/\.z[0-9]{2}$//I')"
+  printf '%s\n' "$base"
+}
+
+is_supported_archive() {
+  local path="$1"
+  case "${path,,}" in
+    *.zip|*.7z|*.rar|*.tar|*.tar.gz|*.tgz|*.tar.bz2|*.tbz2|*.tar.xz|*.txz|*.tar.zst|*.gz|*.bz2|*.xz|*.zst|*.part1.rar|*.part01.rar|*.r00|*.z01)
+      return 0
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+}
+
+is_primary_archive() {
+  local path="$1"
+  local lower="${path,,}"
+
+  case "$lower" in
+    *.part2.rar|*.part[2-9][0-9]*.rar|*.part0[2-9].rar|*.r[0-9][0-9]|*.z[0-9][0-9])
+      return 1
+      ;;
+    *)
+      return 0
+      ;;
+  esac
+}
+
+extract_archive() {
+  local archive="$1"
+  local destination="$2"
+
+  mkdir -p "$destination"
+  7z x -y -o"$destination" -- "$archive" >/dev/null
+}
+
+declare -A groups=()
+declare -a primary_archives=()
+
+for archive in "$@"; do
+  [[ -f "$archive" ]] || continue
+  is_supported_archive "$archive" || continue
+
+  local_dir="$(dirname "$archive")"
+  root_name="$(archive_root_name "$archive")"
+  group_key="${local_dir}/${root_name}"
+
+  if [[ -v "groups[$group_key]" ]]; then
+    continue
+  fi
+
+  if is_primary_archive "$archive"; then
+    groups["$group_key"]="$archive"
+    primary_archives+=("$archive")
+  fi
+done
+
+if [[ "${#primary_archives[@]}" -eq 0 ]]; then
+  die "No supported archives selected."
+fi
+
+for archive in "${primary_archives[@]}"; do
+  dir="$(dirname "$archive")"
+  folder_name="$(archive_root_name "$archive")"
+
+  case "$mode" in
+    extract-to)
+      extract_archive "$archive" "${dir}/${folder_name}"
+      ;;
+    extract-here)
+      extract_archive "$archive" "$dir"
+      ;;
+    extract-selected)
+      extract_archive "$archive" "${dir}/${folder_name}"
+      ;;
+    extract-delete)
+      extract_archive "$archive" "${dir}/${folder_name}"
+      rm -f -- "$archive"
+      ;;
+    *)
+      die "Unknown mode: $mode"
+      ;;
+  esac
+done
+
+notify "Done."

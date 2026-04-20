@@ -1,0 +1,147 @@
+@define-color bg rgba(21, 9, 16, 0.82);
+@define-color bg-strong rgba(21, 9, 16, 0.92);
+@define-color surface rgba(108, 88, 99, 0.20);
+@define-color surface-strong rgba(108, 88, 99, 0.34);
+@define-color line rgba(196, 193, 195, 0.16);
+@define-color line-strong rgba(149, 200, 179, 0.44);
+@define-color fg #c4c1c3;
+@define-color muted rgba(196, 193, 195, 0.64);
+@define-color accent #74c4a1;
+@define-color accent-soft #95c8b3;
+@define-color ok #617187;
+@define-color warn #64a28f;
+@define-color err #44a26b;
+
+* {
+    font-family: "Nimbus Mono PS", "Liberation Mono", monospace;
+    font-weight: 700;
+    color: @fg;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+window {
+    background-color: @bg;
+    background-size: cover;
+    background-position: center;
+}
+
+#window-box {
+    min-width: 480px;
+    padding: 34px 38px;
+    background: linear-gradient(180deg, rgba(21, 9, 16, 0.90), rgba(21, 9, 16, 0.84));
+    border: 1px solid @line-strong;
+    border-radius: 18px;
+}
+
+#info-box,
+#time-box,
+#body-grid,
+#user-box {
+    background: transparent;
+}
+
+#clock-label {
+    font-size: 56px;
+    color: @fg;
+    margin-bottom: 2px;
+}
+
+#date-label {
+    font-size: 16px;
+    color: @muted;
+    margin-bottom: 20px;
+}
+
+#user-revealer {
+    margin-bottom: 18px;
+}
+
+#user-image {
+    min-width: 92px;
+    min-height: 92px;
+    margin-bottom: 12px;
+}
+
+#user-name {
+    font-size: 22px;
+    color: @fg;
+    margin-bottom: 8px;
+}
+
+#input-label,
+#warning-label,
+#error-label {
+    font-size: 13px;
+}
+
+#input-label {
+    color: @muted;
+    margin-right: 10px;
+}
+
+#input-field {
+    min-height: 42px;
+    padding: 10px 14px;
+    color: @fg;
+    background: rgba(21, 9, 16, 0.76);
+    border: 1px solid @line;
+    border-radius: 12px;
+    caret-color: @accent;
+}
+
+#input-field:focus {
+    border-color: @accent;
+    background: rgba(21, 9, 16, 0.90);
+}
+
+#unlock-button,
+#poweroff-button,
+#reboot-button,
+#suspend-button,
+#userswitch-button,
+#logout-button {
+    min-height: 40px;
+    padding: 8px 14px;
+    color: @fg;
+    background: rgba(108, 88, 99, 0.18);
+    border: 1px solid @line;
+    border-radius: 12px;
+}
+
+#unlock-button {
+    background: rgba(116, 196, 161, 0.16);
+    border-color: rgba(116, 196, 161, 0.42);
+}
+
+#unlock-button:hover,
+#poweroff-button:hover,
+#reboot-button:hover,
+#suspend-button:hover,
+#userswitch-button:hover,
+#logout-button:hover {
+    background: rgba(149, 200, 179, 0.18);
+    border-color: @accent-soft;
+}
+
+#warning-label {
+    color: @warn;
+}
+
+#error-label {
+    color: @err;
+}
+
+#message-scrolled-window {
+    background: transparent;
+    border: none;
+}
+
+#powerbar-revealer {
+    margin-top: 18px;
+}
+
+#powerbar-box {
+    margin-top: 10px;
+    spacing: 8px;
+}

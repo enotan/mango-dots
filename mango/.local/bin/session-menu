@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+
+set -eu
+
+MENU_CMD=(
+    wofi
+    --show dmenu
+    --prompt "Session..."
+)
+
+ACTION="$(
+    printf '%s\n' \
+        "Lock" \
+        "Suspend" \
+        "Logout" \
+        "Reboot" \
+        "Shutdown" \
+        | "${MENU_CMD[@]}"
+)"
+
+[ -n "$ACTION" ] || exit 0
+
+confirm_action() {
+    local answer
+
+    answer="$(
+        printf '%s\n' "No" "Yes" | wofi --show dmenu --prompt "$1"
+    )"
+
+    [ "$answer" = "Yes" ]
+}
+
+case "$ACTION" in
+    Lock)
+        exec session-lock
+        ;;
+    Suspend)
+        session-lock || true
+        exec loginctl suspend
+        ;;
+    Logout)
+        confirm_action "Logout?" || exit 0
+        exec mmsg -s -d quit
+        ;;
+    Reboot)
+        confirm_action "Reboot?" || exit 0
+        exec loginctl reboot
+        ;;
+    Shutdown)
+        confirm_action "Shutdown?" || exit 0
+        exec loginctl poweroff
+        ;;
+esac

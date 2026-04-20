@@ -1,0 +1,162 @@
+@import url("../../.cache/wal/colors-waybar.css");
+
+@define-color surface alpha(@background, 0.94);
+@define-color surface-strong alpha(shade(@background, 0.97), 0.98);
+@define-color surface-muted alpha(shade(@background, 0.92), 0.9);
+@define-color line alpha(shade(@foreground, 0.78), 0.24);
+@define-color line-strong alpha(shade(@foreground, 0.72), 0.36);
+@define-color text @foreground;
+@define-color text-muted alpha(@foreground, 0.58);
+@define-color accent @color4;
+@define-color accent-soft alpha(@color4, 0.16);
+@define-color accent-alt @color3;
+@define-color good @color2;
+@define-color warn @color1;
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: "Inconsolata Nerd Font", "Symbols Nerd Font", "Inconsolata", "Liberation Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+window#waybar {
+    background: @surface;
+    color: @text;
+    border-bottom: 1px solid @line-strong;
+}
+
+tooltip {
+    background: @surface-strong;
+    color: @text;
+    border: 1px solid @line-strong;
+}
+
+tooltip label {
+    padding: 2px 6px;
+}
+
+#workspaces,
+#window,
+#network,
+#wireplumber,
+#cpu,
+#memory,
+#battery,
+#clock {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    padding-top: 1px;
+    padding-bottom: 3px;
+    background: @surface-muted;
+    color: @text;
+    border: 1px solid @line;
+}
+
+#workspaces {
+    margin-left: 8px;
+    padding: 2px 4px;
+}
+
+#workspaces button {
+    min-width: 22px;
+    margin: 0 2px;
+    padding: 1px 10px 3px 10px;
+    background: transparent;
+    color: @text-muted;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+    background: @accent-soft;
+    color: @text;
+}
+
+#workspaces button.active {
+    background: alpha(@accent, 0.1);
+    color: @text;
+    border-bottom: 2px solid @accent;
+}
+
+#workspaces button.urgent {
+    background: alpha(@warn, 0.18);
+    color: @warn;
+    border-bottom: 2px solid @warn;
+}
+
+#workspaces button.hidden {
+    color: @text-muted;
+}
+
+#window {
+    margin-left: 8px;
+    margin-right: 8px;
+    padding-top: 1px;
+    padding-right: 14px;
+    padding-bottom: 3px;
+    padding-left: 14px;
+}
+
+#window.empty {
+    color: @text-muted;
+}
+
+#network,
+#wireplumber,
+#cpu,
+#memory,
+#battery,
+#clock {
+    padding-top: 1px;
+    padding-right: 12px;
+    padding-bottom: 3px;
+    padding-left: 12px;
+}
+
+#network {
+    color: @accent;
+}
+
+#wireplumber {
+    color: @accent;
+}
+
+#wireplumber.muted {
+    color: @text-muted;
+}
+
+#network.disconnected {
+    color: @warn;
+}
+
+#cpu {
+    color: @accent-alt;
+}
+
+#memory {
+    color: @color6;
+}
+
+#battery {
+    color: @good;
+}
+
+#battery.warning {
+    color: @accent-alt;
+}
+
+#battery.critical {
+    color: @warn;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @accent;
+}
+
+#clock {
+    margin-right: 8px;
+    color: @text;
+}

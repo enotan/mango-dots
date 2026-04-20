@@ -1,0 +1,24 @@
+font=Inconsolata 11
+background-color=#161916EE
+text-color=#c4c5c4FF
+border-color=#5d725dFF
+progress-color=over #6e8fa8FF
+
+width=360
+height=140
+outer-margin=12,12,0,0
+margin=10
+padding=12
+border-size=2
+border-radius=0
+max-icon-size=48
+default-timeout=5000
+ignore-timeout=0
+markup=1
+actions=1
+history=1
+sort=-time
+anchor=top-right
+layer=overlay
+
+format=<b>%s</b>\n%b
